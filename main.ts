@@ -15,6 +15,9 @@ function validate(line: string): void {
   if (line.trim() !== line || line.trim().length === 0) {
     throw new Error("entry must not have surrounding whitespace");
   }
+  if (line.includes("  ") || !line.endsWith(".")) {
+    throw new Error("entry must be one clean sentence ending with a period");
+  }
 }
 
 validate(LINE);
